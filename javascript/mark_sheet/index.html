@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Merk Sheet</title>
+  </head>
+  <body>
+    <h2>mark Shet</h2>
+
+    <p>Gujarati: <input type="number" id="gujarati" /></p>
+    <p>Hindi: <input type="number" id="hindi" /></p>
+    <p>English: <input type="number" id="english" /></p>
+    <p>Math: <input type="number" id="math" /></p>
+    <p>Science: <input type="number" id="science" /></p>
+
+    <button onclick="calculate()">Submit</button>
+
+    <h3 id="percentage"></h3>
+    <h3 id="grade"></h3>
+
+    <script>
+      function calculate() {
+        let gujarati =
+          parseFloat(document.getElementById("gujarati").value) || 0;
+        let hindi = parseFloat(document.getElementById("hindi").value) || 0;
+        let english = parseFloat(document.getElementById("english").value) || 0;
+        let maths = parseFloat(document.getElementById("math").value) || 0;
+        let science = parseFloat(document.getElementById("science").value) || 0;
+
+        let total = gujarati + hindi + english + maths + science;
+        let percent = (total / 500) * 100;
+
+        let grade = "";
+        if (percent >= 90) grade = "A+";
+        else if (
+          percent >= 80) grade = "A";
+        else if (
+          percent >= 70) grade = "B";
+        else if (
+          percent >= 60) grade = "C";
+        else if (
+          percent >= 50) grade = "D";
+        else grade = "F (Fail)";
+
+        document.getElementById("percentag").innerText =
+          "Percentage: " + percent.toFixed(2) + "%";
+        document.getElementById("grade").innerText = "Grade: " + grade;
+      }
+    </script>
+  </body>
+</html>
